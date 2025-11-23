@@ -1,0 +1,260 @@
+.explore-page {
+  min-height: 100vh;
+  padding: 20px 40px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.explore-header {
+  text-align: center;
+  padding: 40px 0 50px;
+  position: relative;
+}
+
+.back-home {
+  position: absolute;
+  left: 0;
+  top: 50px;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.back-home:hover {
+  color: #fff;
+  transform: translateX(-5px);
+}
+
+.explore-header h1 {
+  font-size: 3.5rem;
+  margin: 0 0 15px;
+  background: linear-gradient(135deg, #fff 0%, #667eea 50%, #f59494 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
+}
+
+.tagline {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.2rem;
+  margin: 0;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.exploration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.exploration-card {
+  position: relative;
+  background: rgba(20, 20, 40, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 25px;
+  padding: 40px 30px;
+  text-decoration: none;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.exploration-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.exploration-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--card-gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.exploration-card:hover::before {
+  opacity: 1;
+}
+
+.card-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: var(--card-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  color: #fff;
+  transition: transform 0.3s ease;
+}
+
+.exploration-card:hover .card-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.exploration-card h2 {
+  color: #fff;
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+}
+
+.exploration-card p {
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  line-height: 1.6;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+
+.card-arrow {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.2rem;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.exploration-card:hover .card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.card-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  background: var(--card-gradient);
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.exploration-card:hover .card-glow {
+  opacity: 0.15;
+}
+
+/* Facts Section */
+.facts-section {
+  margin-bottom: 60px;
+}
+
+/* Mission Statement */
+.mission-statement {
+  text-align: center;
+  padding: 60px 40px;
+  background: rgba(20, 20, 40, 0.4);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mission-statement h2 {
+  font-size: 2rem;
+  margin: 0 0 20px;
+  color: #f59494;
+}
+
+.mission-statement > p {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.8;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.mission-stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  font-size: 3rem;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .explore-page {
+    padding: 20px;
+  }
+
+  .explore-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+  }
+
+  .back-home {
+    position: static;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .exploration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-stats {
+    gap: 30px;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+  }
+}

@@ -1,94 +1,152 @@
-@import url("https://fonts.googleapis.com/css2?family=Righteous&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Righteous&family=Orbitron:wght@400;500;600;700&display=swap");
+
+/* CSS Reset and Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
+  margin: 0;
+  padding: 0;
   font-family: "Righteous", cursive;
-  color: #d14f4f;
-  line-height: 1.7;
-  font-size: 19px;
-  background-color: #222222;
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23424242' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
-
-.navbar {
-  background-color: rgba(22, 22, 22, 0.8);
-  display: flex;
-  justify-content: center;
-}
-
-.link {
-  color: #efefef;
-  display: inline-block;
-  padding: 3px 20px;
-  font-size: 16px;
-  text-decoration: none;
-  transition: 0.3s ease all;
-}
-
-.link:hover {
-  color: #f59494;
-  transform: scale(1.1);
-}
-
-.nasa-photo {
-  display: flex;
-  padding: 40px;
-  margin: 0 auto;
-  max-height: 100%;
-}
-
-.nasa-photo img {
-  width: 50%;
-  margin-right: 50px;
-  object-fit: contain;
-  max-height: 80vh;
-}
-
-.nasa-photo h1 {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-.nasa-photo .date {
-  margin-top: 0;
-  margin-bottom: 30px;
-}
-
-.nasa-photo .explanation {
-  color: #bbb;
-}
-
-@media (max-width: 1280px) {
-  .nasa-photo {
-    display: block;
-  }
-
-  .nasa-photo img {
-    width: 100%;
-    margin-right: 0;
-    margin-bottom: 30px;
-  }
-}
-
-.home {
-  display: flex;
-  height: 100vh;
-  align-items: center;
-  justify-content: center;
-}
-
-.home-link {
-  font-size: 40px;
-  background: #f59494;
-  display: inline-block;
-  padding: 40px 80px;
   color: #fff;
-  border-radius: 50%;
-  text-decoration: none;
-  transition: 0.3s ease all;
-  text-transform: uppercase;
+  line-height: 1.6;
+  font-size: 16px;
+  background-color: #0a0a19;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.home-link:hover {
-  border-radius: 5px;
-  background: #e77171;
+/* App Container */
+.app {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Global Link Styles */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Selection Styles */
+::selection {
+  background: rgba(102, 126, 234, 0.5);
+  color: #fff;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(102, 126, 234, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 126, 234, 0.7);
+}
+
+/* Utility Classes */
+.text-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #f59494 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animation Utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Page Transition Animation */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+/* Focus Styles for Accessibility */
+*:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

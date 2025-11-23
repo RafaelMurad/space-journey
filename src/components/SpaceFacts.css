@@ -1,0 +1,81 @@
+.space-facts {
+  background: rgba(20, 20, 40, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 25px 30px;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.facts-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.facts-icon {
+  font-size: 1.5rem;
+}
+
+.facts-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #f59494;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.fact-content {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fact-content.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fact-content.fade-out {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.fact-content p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.fact-progress {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.progress-dot:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.2);
+}
+
+.progress-dot.active {
+  background: #f59494;
+  box-shadow: 0 0 10px rgba(245, 148, 148, 0.5);
+  transform: scale(1.3);
+}
